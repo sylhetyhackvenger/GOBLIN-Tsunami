@@ -9,12 +9,7 @@ from typing import List, Dict, Optional
 import warnings
 warnings.filterwarnings('ignore')
 
-# ==================== COLOR SYSTEM ====================
-
 class GoblinColors:
-    """Goblin themed color system"""
-
-    # Goblin Base Colors
     GOBLIN_GREEN = '\033[38;5;46m'
     GOBLIN_DARK = '\033[38;5;22m'
     GOBLIN_GOLD = '\033[38;5;178m'
@@ -24,7 +19,6 @@ class GoblinColors:
     GOBLIN_SWAMP = '\033[38;5;28m'
     GOBLIN_SHADOW = '\033[38;5;235m'
 
-    # Neon Accents
     NEON_GREEN = '\033[38;5;46m'
     NEON_CYAN = '\033[38;5;51m'
     NEON_PURPLE = '\033[38;5;129m'
@@ -36,13 +30,11 @@ class GoblinColors:
     NEON_LIME = '\033[38;5;118m'
     NEON_GOLD = '\033[38;5;178m'
 
-    # Platform Colors
     IG = '\033[38;5;205m'
     THREADS = '\033[38;5;51m'
     FB = '\033[38;5;27m'
     TT = '\033[38;5;196m'
 
-    # Base Colors
     BLACK = '\033[30m'
     RED = '\033[91m'
     GREEN = '\033[92m'
@@ -53,15 +45,12 @@ class GoblinColors:
     WHITE = '\033[97m'
     RESET = '\033[0m'
 
-    # Styles
     BOLD = '\033[1m'
     DIM = '\033[2m'
     ITALIC = '\033[3m'
     UNDERLINE = '\033[4m'
     BLINK = '\033[5m'
     REVERSE = '\033[7m'
-
-# ==================== ORIGINAL BANNER ====================
 
 BANNER_ART = r'''
               .o######0o.
@@ -80,13 +69,11 @@ BANNER_ART = r'''
      ""####m###m      ""############"   ####
     .########"""         .########"     "##"
     ####"##"###o        (0######"        ""
-    "##".###,##     .o#o ""####.
+    "##".###,##     .#o#o""####.
          "##"      .0############.
                  .n##RADIUS#######
     AUTHOR : SYLHETYHACKVENGER (THE-ERROR808)               
 '''
-
-# ==================== BANNER RENDERER ====================
 
 class BannerRenderer:
     @staticmethod
@@ -111,17 +98,12 @@ class BannerRenderer:
             result.append(color + line + GoblinColors.RESET)
         return '\n'.join(result)
 
-# ==================== COMPLETE DORK GENERATOR ====================
-
 class CompleteDorkGenerator:
-    """Generate COMPLETE dork commands for all platforms with ALL tracking categories"""
-
     def __init__(self, username: str):
         self.username = username
         self.commands = {}
 
     def generate_all(self) -> Dict[str, List[str]]:
-        """Generate all dorks"""
         self.commands = {
             'instagram': self._instagram_complete(),
             'threads': self._threads_complete(),
@@ -131,11 +113,9 @@ class CompleteDorkGenerator:
         return self.commands
 
     def _instagram_complete(self) -> List[str]:
-        """COMPLETE Instagram dorks - ALL tracking categories"""
         cmds = []
         base = f'site:instagram.com "{self.username}"'
 
-        # ====== 1. BASIC IDENTIFICATION ======
         cmds.extend([
             f'site:instagram.com "{self.username}"',
             f'site:instagram.com "@{self.username}"',
@@ -147,7 +127,6 @@ class CompleteDorkGenerator:
             f'site:instagram.com "{self.username}" "user"',
         ])
 
-        # ====== 2. PERSONAL INFORMATION ======
         personal = [
             'name', 'full name', 'first name', 'last name', 'age', 'birthday', 'birthdate',
             'gender', 'pronouns', 'she/her', 'he/him', 'they/them', 'nationality',
@@ -156,7 +135,6 @@ class CompleteDorkGenerator:
         for p in personal:
             cmds.append(f'{base} "{p}"')
 
-        # ====== 3. CONTACT INFORMATION ======
         contact = [
             'email', 'phone', 'whatsapp', 'telegram', 'signal', 'discord', 'contact',
             'call', 'text', 'message', 'dm', 'direct message', 'inbox', 'mail',
@@ -166,41 +144,26 @@ class CompleteDorkGenerator:
         for c in contact:
             cmds.append(f'{base} {c}')
 
-        # ====== 4. LOCATION TRACKING - COMPLETE ======
         locations = [
-            # Current Location
             'location', 'current location', 'live in', 'based in', 'from', 'hometown',
             'city', 'state', 'country', 'region', 'area', 'neighborhood',
-
-            # Specific Places
             'address', 'street', 'zip code', 'postal code', 'coordinates',
             'latitude', 'longitude', 'map', 'google maps',
-
-            # Check-ins
             'check in', 'checked in', 'at', 'visiting', 'traveling to',
             'vacation', 'holiday', 'trip', 'tourist',
-
-            # Popular Locations
             'new york', 'los angeles', 'london', 'paris', 'tokyo', 'sydney',
             'toronto', 'berlin', 'moscow', 'dubai', 'singapore',
-
-            # Venues
             'restaurant', 'cafe', 'coffee shop', 'bar', 'club', 'gym',
             'fitness', 'studio', 'office', 'work', 'school', 'university',
             'college', 'library', 'park', 'beach', 'mall', 'store',
-
-            # Travel
             'airport', 'flight', 'hotel', 'resort', 'airbnb', 'hostel',
             'road trip', 'roadtrip', 'adventure', 'explore',
-
-            # Weather/Environment
             'weather', 'sunny', 'rainy', 'snow', 'beach', 'mountain',
             'lake', 'river', 'forest', 'desert', 'island'
         ]
         for l in locations:
             cmds.append(f'{base} {l}')
 
-        # ====== 5. SOCIAL ACTIVITIES ======
         social = [
             'friends', 'best friend', 'bff', 'squad', 'crew', 'family',
             'mom', 'dad', 'brother', 'sister', 'son', 'daughter',
@@ -213,7 +176,6 @@ class CompleteDorkGenerator:
         for s in social:
             cmds.append(f'{base} {s}')
 
-        # ====== 6. PROFESSIONAL & EDUCATION ======
         professional = [
             'work', 'job', 'career', 'profession', 'occupation', 'employed',
             'company', 'agency', 'firm', 'startup', 'entrepreneur',
@@ -226,7 +188,6 @@ class CompleteDorkGenerator:
         for p in professional:
             cmds.append(f'{base} {p}')
 
-        # ====== 7. INTERESTS & HOBBIES ======
         interests = [
             'hobby', 'interest', 'passion', 'obsessed', 'addicted',
             'gaming', 'gamer', 'guitar', 'piano', 'music', 'song',
@@ -239,7 +200,6 @@ class CompleteDorkGenerator:
         for i in interests:
             cmds.append(f'{base} {i}')
 
-        # ====== 8. CONTENT TYPES ======
         content = [
             'profile', 'posts', 'photo', 'video', 'reel', 'stories', 'igtv',
             'highlight', 'tagged', 'mention', 'feed', 'story', 'archive',
@@ -249,7 +209,6 @@ class CompleteDorkGenerator:
         for c in content:
             cmds.append(f'{base} {c}')
 
-        # ====== 9. ENGAGEMENT ======
         engagement = [
             'liked', 'comments', 'shared', 'saved', 'viewed', 'likes',
             'comment', 'share', 'save', 'view', 'engagement', 'interaction',
@@ -258,7 +217,6 @@ class CompleteDorkGenerator:
         for e in engagement:
             cmds.append(f'{base} "{e}"')
 
-        # ====== 10. BUSINESS & MARKETING ======
         business = [
             'business', 'brand', 'sponsored', 'shop', 'product', 'store',
             'company', 'agency', 'marketing', 'advertising', 'promotion',
@@ -269,7 +227,6 @@ class CompleteDorkGenerator:
         for b in business:
             cmds.append(f'{base} {b}')
 
-        # ====== 11. VERIFICATION & STATUS ======
         verification = [
             'verified', 'official', 'authentic', 'real', 'genuine', 'legit',
             'trusted', 'credible', 'reliable', 'established', 'professional'
@@ -277,7 +234,6 @@ class CompleteDorkGenerator:
         for v in verification:
             cmds.append(f'{base} {v}')
 
-        # ====== 12. FILE TYPES ======
         file_types = [
             'jpg', 'png', 'gif', 'mp4', 'jpeg', 'webp', 'avi', 'mov',
             'svg', 'pdf', 'doc', 'txt', 'zip', 'rar', 'exe'
@@ -285,7 +241,6 @@ class CompleteDorkGenerator:
         for f in file_types:
             cmds.append(f'{base} filetype:{f}')
 
-        # ====== 13. TIME-BASED SEARCHES ======
         time_searches = [
             'after:2020-01-01', 'after:2021-01-01', 'after:2022-01-01',
             'after:2023-01-01', 'after:2024-01-01', 'after:2025-01-01',
@@ -295,7 +250,6 @@ class CompleteDorkGenerator:
         for t in time_searches:
             cmds.append(f'{base} {t}')
 
-        # ====== 14. URL STRUCTURES ======
         urls = [
             f'site:instagram.com/{self.username}',
             f'site:instagram.com/p/ "{self.username}"',
@@ -308,7 +262,6 @@ class CompleteDorkGenerator:
         ]
         cmds.extend(urls)
 
-        # ====== 15. BIO & LINKS ======
         bio_links = [
             'bio', 'biography', 'about', 'description', 'intro',
             'link', 'http', 'https', 'website', 'url', 'click', 'tap',
@@ -318,7 +271,6 @@ class CompleteDorkGenerator:
         for b in bio_links:
             cmds.append(f'{base} {b}')
 
-        # ====== 16. EMOTIONS & SENTIMENT ======
         sentiments = [
             'love', 'hate', 'good', 'bad', 'amazing', 'terrible',
             'awesome', 'horrible', 'great', 'awful', 'perfect', 'worst',
@@ -329,7 +281,6 @@ class CompleteDorkGenerator:
         for s in sentiments:
             cmds.append(f'{base} "{s}"')
 
-        # ====== 17. HASHTAGS ======
         hashtags = [
             f'{base} "#"',
             f'{base} "#{self.username}"',
@@ -344,7 +295,6 @@ class CompleteDorkGenerator:
         ]
         cmds.extend(hashtags)
 
-        # ====== 18. ACTIVITIES & EVENTS ======
         activities = [
             'event', 'party', 'concert', 'festival', 'exhibition',
             'workshop', 'seminar', 'conference', 'meeting', 'interview',
@@ -355,7 +305,6 @@ class CompleteDorkGenerator:
         for a in activities:
             cmds.append(f'{base} {a}')
 
-        # ====== 19. ACHIEVEMENTS & AWARDS ======
         achievements = [
             'achievement', 'award', 'prize', 'recognition', 'honor',
             'winner', 'champion', 'victory', 'success', 'accomplishment',
@@ -364,7 +313,6 @@ class CompleteDorkGenerator:
         for a in achievements:
             cmds.append(f'{base} {a}')
 
-        # ====== 20. QUOTES & CAPTIONS ======
         quotes = [
             '"life"', '"dream"', '"goals"', '"success"', '"motivation"',
             '"inspiration"', '"believe"', '"achieve"', '"persevere"',
@@ -373,7 +321,6 @@ class CompleteDorkGenerator:
         for q in quotes:
             cmds.append(f'{base} {q}')
 
-        # ====== 21. BRANDS & PARTNERSHIPS ======
         brands = [
             'nike', 'adidas', 'gucci', 'prada', 'chanel', 'dior',
             'apple', 'samsung', 'sony', 'microsoft', 'google',
@@ -383,7 +330,6 @@ class CompleteDorkGenerator:
         for b in brands:
             cmds.append(f'{base} {b}')
 
-        # ====== 22. SPECIFIC SEARCH PATTERNS ======
         specific = [
             f'{base} "follow"',
             f'{base} "like"',
@@ -410,7 +356,6 @@ class CompleteDorkGenerator:
         ]
         cmds.extend(specific)
 
-        # ====== 23. FAMILY & RELATIONSHIPS ======
         family = [
             'family', 'relative', 'cousin', 'aunt', 'uncle', 'grandparent',
             'grandma', 'grandpa', 'niece', 'nephew', 'godparent',
@@ -420,7 +365,6 @@ class CompleteDorkGenerator:
         for f in family:
             cmds.append(f'{base} {f}')
 
-        # ====== 24. DAILY ROUTINE ======
         routine = [
             'morning', 'afternoon', 'evening', 'night', 'daily',
             'routine', 'schedule', 'habit', 'weekday', 'weekend',
@@ -430,7 +374,6 @@ class CompleteDorkGenerator:
         for r in routine:
             cmds.append(f'{base} {r}')
 
-        # ====== 25. TRAVEL & EXPLORATION ======
         travel = [
             'travel', 'trip', 'journey', 'adventure', 'exploration',
             'backpacking', 'hiking', 'camping', 'sightseeing', 'tour',
@@ -443,11 +386,9 @@ class CompleteDorkGenerator:
         return list(set(cmds))
 
     def _threads_complete(self) -> List[str]:
-        """COMPLETE Threads dorks"""
         cmds = []
         base = f'site:threads.net "{self.username}"'
 
-        # Basic
         cmds.extend([
             f'site:threads.net "{self.username}"',
             f'site:threads.net "@{self.username}"',
@@ -455,75 +396,60 @@ class CompleteDorkGenerator:
             f'site:threads.net inurl:{self.username}',
         ])
 
-        # Personal Info
         personal = ['name', 'age', 'birthday', 'gender', 'location', 'city', 'country']
         for p in personal:
             cmds.append(f'{base} {p}')
 
-        # Contact
         contact = ['email', 'phone', 'contact', 'gmail.com', 'yahoo.com']
         for c in contact:
             cmds.append(f'{base} {c}')
 
-        # Location Tracking
         locations = ['location', 'city', 'state', 'country', 'address', 'zip code', 'check in', 'visiting', 'travel']
         for l in locations:
             cmds.append(f'{base} {l}')
 
-        # Content
         content = ['profile', 'posts', 'thread', 'reply', 'mention', 'tagged', 'feed', 'conversation', 'discussion']
         for c in content:
             cmds.append(f'{base} {c}')
 
-        # Engagement
         engagement = ['likes', 'replies', 'reposts', 'quotes', 'share', 'comment', 'react']
         for e in engagement:
             cmds.append(f'{base} "{e}"')
 
-        # Business
         business = ['business', 'brand', 'company', 'agency', 'work', 'job', 'career']
         for b in business:
             cmds.append(f'{base} {b}')
 
-        # Verification
         for v in ['verified', 'official']:
             cmds.append(f'{base} {v}')
 
-        # File types
         for f in ['jpg', 'png', 'jpeg', 'gif']:
             cmds.append(f'{base} filetype:{f}')
 
-        # Time
         for d in ['after:2023-01-01', 'after:2024-01-01', 'after:2025-01-01']:
             cmds.append(f'{base} {d}')
 
-        # URLs
         cmds.extend([
             f'site:threads.net/{self.username}',
             f'site:threads.net/t/ "{self.username}"',
             f'site:threads.net/post/ "{self.username}"',
         ])
 
-        # Bio/Links
         for b in ['bio', 'link', 'http', 'https', '.com']:
             cmds.append(f'{base} {b}')
 
-        # Emotions
         for s in ['love', 'hate', 'good', 'bad', 'great', 'awful', 'happy', 'sad']:
             cmds.append(f'{base} "{s}"')
 
-        # Hashtags
         cmds.extend([
             f'{base} "#"',
             f'{base} "#{self.username}"',
         ])
 
-        # Social
         social = ['friends', 'family', 'partner', 'date', 'party', 'celebration']
         for s in social:
             cmds.append(f'{base} {s}')
 
-        # Interests
         interests = ['music', 'art', 'sports', 'fitness', 'travel', 'food', 'tech']
         for i in interests:
             cmds.append(f'{base} {i}')
@@ -531,11 +457,9 @@ class CompleteDorkGenerator:
         return list(set(cmds))
 
     def _facebook_complete(self) -> List[str]:
-        """COMPLETE Facebook dorks"""
         cmds = []
         base = f'site:facebook.com "{self.username}"'
 
-        # Basic
         cmds.extend([
             f'site:facebook.com "{self.username}"',
             f'site:facebook.com "@{self.username}"',
@@ -544,7 +468,6 @@ class CompleteDorkGenerator:
             f'site:facebook.com intitle:"{self.username}"',
         ])
 
-        # Personal Info
         personal = [
             'name', 'full name', 'age', 'birthday', 'gender', 'nationality',
             'religion', 'language', 'pronouns', 'relationship', 'single', 'married'
@@ -552,12 +475,10 @@ class CompleteDorkGenerator:
         for p in personal:
             cmds.append(f'{base} "{p}"')
 
-        # Contact
         contact = ['email', 'phone', 'whatsapp', 'messenger', 'gmail.com', 'yahoo.com', 'hotmail.com']
         for c in contact:
             cmds.append(f'{base} {c}')
 
-        # Location Tracking - COMPLETE
         locations = [
             'location', 'current location', 'live in', 'from', 'hometown',
             'city', 'state', 'country', 'address', 'zip code',
@@ -567,34 +488,27 @@ class CompleteDorkGenerator:
         for l in locations:
             cmds.append(f'{base} {l}')
 
-        # Content
         content = ['profile', 'posts', 'photo', 'video', 'status', 'story', 'live', 'page', 'group', 'event', 'album']
         for c in content:
             cmds.append(f'{base} {c}')
 
-        # Engagement
         engagement = ['likes', 'comments', 'shares', 'reactions', 'love', 'haha', 'wow', 'sad', 'angry']
         for e in engagement:
             cmds.append(f'{base} "{e}"')
 
-        # Business
         business = ['business', 'brand', 'sponsored', 'ad', 'page', 'company', 'agency', 'shop', 'store', 'work']
         for b in business:
             cmds.append(f'{base} {b}')
 
-        # Verification
         for v in ['verified', 'official']:
             cmds.append(f'{base} {v}')
 
-        # File types
         for f in ['jpg', 'png', 'mp4', 'jpeg', 'gif']:
             cmds.append(f'{base} filetype:{f}')
 
-        # Time
         for d in ['after:2023-01-01', 'after:2024-01-01', 'after:2025-01-01']:
             cmds.append(f'{base} {d}')
 
-        # URLs
         cmds.extend([
             f'site:facebook.com/{self.username}',
             f'site:facebook.com/profile.php "{self.username}"',
@@ -603,31 +517,25 @@ class CompleteDorkGenerator:
             f'site:facebook.com/events/ "{self.username}"',
         ])
 
-        # About
         about = ['about', 'bio', 'info', 'contact', 'website', 'details', 'description']
         for a in about:
             cmds.append(f'{base} {a}')
 
-        # Emotions
         for s in ['love', 'hate', 'good', 'bad', 'great', 'awful', 'happy', 'sad']:
             cmds.append(f'{base} "{s}"')
 
-        # Education
         education = ['school', 'university', 'college', 'graduate', 'alumni', 'degree']
         for e in education:
             cmds.append(f'{base} {e}')
 
-        # Family
         family = ['family', 'mom', 'dad', 'brother', 'sister', 'son', 'daughter', 'partner']
         for f in family:
             cmds.append(f'{base} {f}')
 
-        # Interests
         interests = ['hobby', 'music', 'art', 'sports', 'travel', 'food', 'gaming']
         for i in interests:
             cmds.append(f'{base} {i}')
 
-        # Activities
         activities = ['event', 'party', 'concert', 'festival', 'workshop', 'conference']
         for a in activities:
             cmds.append(f'{base} {a}')
@@ -637,11 +545,9 @@ class CompleteDorkGenerator:
         return list(set(cmds))
 
     def _tiktok_complete(self) -> List[str]:
-        """COMPLETE TikTok dorks"""
         cmds = []
         base = f'site:tiktok.com "{self.username}"'
 
-        # Basic
         cmds.extend([
             f'site:tiktok.com "{self.username}"',
             f'site:tiktok.com "@{self.username}"',
@@ -649,49 +555,39 @@ class CompleteDorkGenerator:
             f'site:tiktok.com inurl:{self.username}',
         ])
 
-        # Personal Info
         personal = ['name', 'age', 'birthday', 'gender', 'location', 'city', 'country']
         for p in personal:
             cmds.append(f'{base} {p}')
 
-        # Contact
         contact = ['email', 'phone', 'instagram', 'twitter', 'youtube', 'gmail.com']
         for c in contact:
             cmds.append(f'{base} {c}')
 
-        # Location Tracking
         locations = ['location', 'city', 'state', 'country', 'address', 'check in', 'travel', 'beach', 'mountain']
         for l in locations:
             cmds.append(f'{base} {l}')
 
-        # Content
         content = ['profile', 'video', 'post', 'tagged', 'mention', 'live', 'story', 'series']
         for c in content:
             cmds.append(f'{base} {c}')
 
-        # Engagement
         engagement = ['likes', 'comments', 'shares', 'saved', 'views', 'duet', 'stitch']
         for e in engagement:
             cmds.append(f'{base} "{e}"')
 
-        # Business
         business = ['business', 'brand', 'sponsored', 'creator', 'influencer', 'company', 'agency']
         for b in business:
             cmds.append(f'{base} {b}')
 
-        # Verification
         for v in ['verified', 'official']:
             cmds.append(f'{base} {v}')
 
-        # File types
         for f in ['mp4', 'jpg', 'png', 'jpeg', 'gif']:
             cmds.append(f'{base} filetype:{f}')
 
-        # Time
         for d in ['after:2023-01-01', 'after:2024-01-01', 'after:2025-01-01']:
             cmds.append(f'{base} {d}')
 
-        # URLs
         cmds.extend([
             f'site:tiktok.com/@{self.username}',
             f'site:tiktok.com/video/ "{self.username}"',
@@ -699,23 +595,18 @@ class CompleteDorkGenerator:
             f'site:tiktok.com/sound/ "{self.username}"',
         ])
 
-        # Bio/Links
         for b in ['bio', 'link', 'http', 'https', '.com']:
             cmds.append(f'{base} {b}')
 
-        # Music & Sounds
         for m in ['music', 'sound', 'song', 'audio', 'track']:
             cmds.append(f'{base} {m}')
 
-        # Effects
         for e in ['effect', 'filter', 'transition']:
             cmds.append(f'{base} {e}')
 
-        # Emotions
         for s in ['love', 'hate', 'good', 'bad', 'viral', 'trending', 'funny', 'happy', 'sad']:
             cmds.append(f'{base} "{s}"')
 
-        # Hashtags
         cmds.extend([
             f'{base} "#"',
             f'{base} "#{self.username}"',
@@ -733,19 +624,15 @@ class CompleteDorkGenerator:
             f'{base} "foryou"',
         ])
 
-        # Interests
         interests = ['art', 'music', 'dance', 'sports', 'fitness', 'food', 'travel', 'gaming']
         for i in interests:
             cmds.append(f'{base} {i}')
 
-        # Activities
         activities = ['challenge', 'trend', 'viral', 'popular', 'funny', 'dance', 'comedy']
         for a in activities:
             cmds.append(f'{base} {a}')
 
         return list(set(cmds))
-
-# ==================== PROGRESS BAR ====================
 
 class ProgressBar:
     def __init__(self, total: int, width: int = 50):
@@ -791,8 +678,6 @@ class ProgressBar:
         if self._thread:
             self._thread.join(timeout=0.1)
         print()
-
-# ==================== SAVE MANAGER ====================
 
 class SaveManager:
     @staticmethod
@@ -848,8 +733,6 @@ class SaveManager:
 
         return files
 
-# ==================== PAGINATOR ====================
-
 class Paginator:
     def __init__(self, items: List[str], page_size: int = 25):
         self.items = items
@@ -876,8 +759,6 @@ class Paginator:
 
     def get_info(self) -> str:
         return f"Page {self.current_page + 1}/{self.total_pages} ({len(self.items)} total)"
-
-# ==================== MAIN APPLICATION ====================
 
 class GoblinTsunami:
     def __init__(self):
@@ -1083,8 +964,6 @@ class GoblinTsunami:
             import traceback
             traceback.print_exc()
             time.sleep(5)
-
-# ==================== MAIN ====================
 
 if __name__ == "__main__":
     app = GoblinTsunami()
